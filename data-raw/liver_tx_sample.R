@@ -180,11 +180,11 @@ referral_source    <- factor(sample(c("internal", "external", "transfer"), n, TR
                              levels = c("internal", "external", "transfer"))
 
 # ── Identifiers ──────────────────────────────────────────────────────────────
-patient_mrn <- sample(1000000:9999999, n)
+simulated_pat_id <- sample(1000000:9999999, n)
 case_date   <- as.Date("2019-06-01") + sample(0:1460, n, TRUE)
 
 liver_tx <- data.frame(
-  patient_mrn                         = patient_mrn,
+  simulated_pat_id                    = simulated_pat_id,
   case_date                           = case_date,
   transplant_center                   = transplant_center,
 

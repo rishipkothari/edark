@@ -7,7 +7,7 @@
 \format{
 A data frame with 500 rows and 36 columns:
 \describe{
-\item{patient_mrn}{Integer. 7-digit medical record number.}
+\item{simulated_pat_id}{Integer. 7-digit medical record number.}
 \item{case_date}{Date. Transplant date (2019-06-01 to 2023-05-31).}
 \item{transplant_center}{Factor. One of 12 centers, unbalanced in size.
 Intended as the clustering variable for mixed models.}

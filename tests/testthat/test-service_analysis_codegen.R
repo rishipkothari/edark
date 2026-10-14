@@ -8,7 +8,7 @@
   input$preop_sodium    <- as.character(input$preop_sodium)
   orig <- cast_column_types(input, 20)
   la <- list(
-    included_columns       = setdiff(names(orig), c("patient_mrn", "case_date")),
+    included_columns       = setdiff(names(orig), c("simulated_pat_id", "case_date")),
     column_type_overrides  = list(surgery_start_hour = "factor"),
     column_transform_specs = list(
       recipient_bmi    = list(method = "cutpoints", breakpoints = c(25, 30, 500)),

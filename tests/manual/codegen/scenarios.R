@@ -17,7 +17,7 @@ cg_prepare <- function(orig, la) {
 # One scenario = Prepare settings + Analyze settings.
 cg_scenarios <- list(
   logistic_bootstrap = list(
-    drop      = c("patient_mrn", "preop_ferritin"),
+    drop      = c("simulated_pat_id", "preop_ferritin"),
     overrides = list(surgery_start_hour = "factor"),
     transforms = list(
       recipient_bmi  = list(method = "cutpoints", breakpoints = c(25, 30), labels = NULL),
@@ -48,7 +48,7 @@ cg_scenarios <- list(
   ),
 
   linear_cv = list(
-    drop = c("patient_mrn"), overrides = list(),
+    drop = c("simulated_pat_id"), overrides = list(),
     transforms = list(intraop_ebl_ml = list(method = "round", decimal_places = -2),
                       donor_age = list(method = "auto")),
     filters = list(),
@@ -67,7 +67,7 @@ cg_scenarios <- list(
   ),
 
   linear_mixed_split = list(
-    drop = c("patient_mrn"), overrides = list(), transforms = list(), filters = list(),
+    drop = c("simulated_pat_id"), overrides = list(), transforms = list(), filters = list(),
     outcome = "postop_los_days", exposure = "liver_donor_type",
     candidates = c("recipient_age", "preop_meld", "intraop_rbc_units", "preop_icu"),
     covariates = c("recipient_age", "preop_meld", "intraop_rbc_units"),
@@ -81,7 +81,7 @@ cg_scenarios <- list(
   ),
 
   logistic_mixed_cv = list(
-    drop = c("patient_mrn"), overrides = list(), transforms = list(), filters = list(),
+    drop = c("simulated_pat_id"), overrides = list(), transforms = list(), filters = list(),
     outcome = "ead", exposure = "ivc_clamp_type",
     candidates = c("recipient_age", "preop_meld", "cold_ischemia_time_hours"),
     covariates = c("recipient_age", "preop_meld", "cold_ischemia_time_hours"),
@@ -100,7 +100,7 @@ cg_scenarios <- list(
       d$ivc_clamp_type  <- as.character(d$ivc_clamp_type)
       d
     },
-    drop = c("patient_mrn"), overrides = list(),
+    drop = c("simulated_pat_id"), overrides = list(),
     transforms = list(recipient_age = list(method = "cutpoints", breakpoints = c(40, 60, 999), labels = NULL)),
     filters = list(preop_sodium = list(type = "numeric", min = 125, max = 150)),
     outcome = "ead", exposure = "ivc_clamp_type",
@@ -117,7 +117,7 @@ cg_scenarios <- list(
   ),
 
   linear_mixed_bootstrap = list(
-    drop = c("patient_mrn"), overrides = list(), transforms = list(), filters = list(),
+    drop = c("simulated_pat_id"), overrides = list(), transforms = list(), filters = list(),
     outcome = "postop_los_days", exposure = "liver_donor_type",
     candidates = c("recipient_age", "preop_meld"), covariates = c("recipient_age", "preop_meld"),
     clusters = c("transplant_center", "or_room_number"), refs = list(),
