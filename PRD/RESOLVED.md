@@ -224,6 +224,20 @@ Lesson: a `tryCatch` around a value only guards computing it, not rendering it.
 
 ## Other
 
+### 2026-12-04 - `edark::edark(df)` fails with "object 'liver_tx' not found"
+
+Calling `edark::edark(df_case)` from a fresh session, without `library(edark)`, stopped
+before launch with `object 'liver_tx' not found` - whatever dataset was passed. Root cause:
+`edark()` builds the Export page with `identical(dataset, liver_tx)` to detect the demo
+data, and the `dataset` default and the Export server's own demo check named `liver_tx` the
+same way. `liver_tx` is lazy data, which is on the search path only once the package is
+attached; the namespace lookup does not see it. `devtools::load_all()` and `library()`
+both attach, so it never showed in development. Fix: all three now read `edark::liver_tx`
+(`R/edark.R`, `R/module_export.R`). The Export check had been wrapped in `tryCatch`, so it
+had silently reported "not the demo" instead of failing.
+
+**Durable rule: §N7**
+
 ### 2026-10-06 - `devtools::check()` to 0 errors, 0 warnings
 
 Was: 3 warnings, 1 note, plus a `document()` error. Causes: a literal middle dot in R strings

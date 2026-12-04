@@ -194,7 +194,7 @@ export_server <- function(id, shared_state, dataset_input) {
 
     # ── R Code (PRD §A7.9) ───────────────────────────────────────────────────
     # One set of script options, read by the R Code pill and by the zip.
-    is_demo <- isTRUE(tryCatch(identical(dataset_input, liver_tx), error = function(e) FALSE))
+    is_demo <- isTRUE(tryCatch(identical(dataset_input, edark::liver_tx), error = function(e) FALSE))
     code_opts <- shiny::reactive({
       path <- trimws(input$code_path %||% "")
       list(

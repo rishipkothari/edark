@@ -26,7 +26,7 @@
 #' edark(palmerpenguins::penguins, max_factor_levels = 10)
 #' edark(my_data, session = "edark_session_2026-09-28_101500.edark.rds")
 #' }
-edark <- function(dataset = liver_tx, max_factor_levels = 20, session = NULL) {
+edark <- function(dataset = edark::liver_tx, max_factor_levels = 20, session = NULL) {
 
   # ── Session file (§M8.8) ───────────────────────────────────────────────────
   # Read before validation: with no dataset argument, the session's own data
@@ -202,7 +202,7 @@ edark <- function(dataset = liver_tx, max_factor_levels = 20, session = NULL) {
     bslib::nav_panel(
       value = "export",
       title = "4 \u00b7 Export",
-      export_page_ui("export", is_demo = isTRUE(identical(dataset, liver_tx)))
+      export_page_ui("export", is_demo = isTRUE(identical(dataset, edark::liver_tx)))
     ),
 
     bslib::nav_spacer(),

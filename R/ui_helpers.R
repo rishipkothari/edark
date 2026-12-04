@@ -655,7 +655,7 @@ EDARK_VERSION <- "1.0"
 #' @rdname EDARK_VERSION
 #' @keywords internal
 #' @noRd
-EDARK_LAST_UPDATE <- "2026-10-07"
+EDARK_LAST_UPDATE <- "2026-12-04"
 
 
 #' The loading splash, shown until the app is ready to use
